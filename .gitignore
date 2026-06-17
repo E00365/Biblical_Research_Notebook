@@ -1,0 +1,39 @@
+# Build outputs
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# .NET / test output
+TestResults/
+coverage/
+*.trx
+*.coverage
+*.coveragexml
+
+# Local application data / databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+*.bak
+*.backup
+*.zip.backup
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
