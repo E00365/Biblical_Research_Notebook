@@ -1,21 +1,22 @@
-# Build outputs
-bin/
-obj/
+# Visual Studio / Rider / VS Code
 .vs/
+.idea/
 .vscode/
 *.user
 *.suo
 *.userosscache
 *.sln.docstates
 
-# .NET / test output
+# .NET build output
+bin/
+obj/
 TestResults/
 coverage/
 *.trx
 *.coverage
 *.coveragexml
 
-# Local application data / databases
+# Local application data / databases / backups
 *.db
 *.sqlite
 *.sqlite3
@@ -25,15 +26,13 @@ coverage/
 *.backup
 *.zip.backup
 
-# Logs
+# Logs and temporary files
 logs/
 *.log
+tmp/
+temp/
+*.tmp
 
 # OS files
 .DS_Store
 Thumbs.db
-
-# Temporary files
-tmp/
-temp/
-*.tmp

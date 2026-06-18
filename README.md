@@ -137,3 +137,38 @@ Die Anwendung soll Quellen, Bibelstellen, Links und eigene Notizen verwalten. Si
 ## Lizenz
 
 Noch keine Lizenz festgelegt. Vor einer öffentlichen Open-Source-Veröffentlichung sollte bewusst entschieden werden, ob und unter welcher Lizenz der Quellcode veröffentlicht wird.
+
+
+## Erster Code-Stand
+
+Der erste Code-Commit enthält eine .NET/WPF-Basis mit Schichtenstruktur:
+
+```text
+src/
+  Sasd.BiblicalResearchNotebook.Domain
+  Sasd.BiblicalResearchNotebook.Application
+  Sasd.BiblicalResearchNotebook.Infrastructure
+  Sasd.BiblicalResearchNotebook.App
+tests/
+  Sasd.BiblicalResearchNotebook.Tests
+```
+
+Build und Tests auf Windows:
+
+```powershell
+.\scripts\build.ps1
+```
+
+App starten:
+
+```powershell
+.\scripts\run-app.ps1
+```
+
+Die App speichert den ersten Arbeitsbereich lokal unter:
+
+```text
+%LocalAppData%\SASD-GmbH\BiblicalResearchNotebook\data\workspace.json
+```
+
+Der erste Code-Stand ist bewusst klein gehalten: geistige Ziele, biblische Grundsätze, Bibelstellen, Quellen und Notizen werden als Grundlage für die spätere Entwicklung eingeführt.

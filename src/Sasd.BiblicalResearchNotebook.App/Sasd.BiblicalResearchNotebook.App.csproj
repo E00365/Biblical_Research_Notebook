@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Sasd.BiblicalResearchNotebook.App</RootNamespace>
+    <AssemblyName>Sasd.BiblicalResearchNotebook.App</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sasd.BiblicalResearchNotebook.Domain\Sasd.BiblicalResearchNotebook.Domain.csproj" />
+    <ProjectReference Include="..\Sasd.BiblicalResearchNotebook.Application\Sasd.BiblicalResearchNotebook.Application.csproj" />
+    <ProjectReference Include="..\Sasd.BiblicalResearchNotebook.Infrastructure\Sasd.BiblicalResearchNotebook.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

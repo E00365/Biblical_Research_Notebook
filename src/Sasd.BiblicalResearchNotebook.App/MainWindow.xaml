@@ -1,0 +1,191 @@
+<Window x:Class="Sasd.BiblicalResearchNotebook.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SASD Biblical Research Notebook – Meine geistige Entwicklung"
+        Width="1320"
+        Height="820"
+        MinWidth="1100"
+        MinHeight="700"
+        Background="{StaticResource SasdSoftBackgroundBrush}">
+  <DockPanel>
+    <!-- Top command bar. A real ribbon can be introduced later. -->
+    <Border DockPanel.Dock="Top" Background="White" BorderBrush="{StaticResource SasdCardBorderBrush}" BorderThickness="0,0,0,1" Padding="12">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Content="Neues Ziel" Command="{Binding AddGoalCommand}" />
+          <Button Content="Speichern" Command="{Binding SaveCommand}" />
+          <Button Content="Neu laden" Command="{Binding ReloadCommand}" />
+        </StackPanel>
+
+        <TextBox Grid.Column="1"
+                 Width="360"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center"
+                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                 ToolTip="Suche – V0.1 erfasst den Text bereits; Filterung folgt später."
+                 Padding="10,6" />
+
+        <TextBlock Grid.Column="2"
+                   VerticalAlignment="Center"
+                   Foreground="#4B5563"
+                   Text="{Binding StatusMessage}" />
+      </Grid>
+    </Border>
+
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="230" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="330" />
+      </Grid.ColumnDefinitions>
+
+      <!-- Left navigation. -->
+      <Border Grid.Column="0" Background="{StaticResource SasdNavyBrush}" Padding="16">
+        <StackPanel>
+          <TextBlock Text="NAVIGATION" Foreground="White" FontWeight="Bold" FontSize="13" Margin="0,0,0,18" />
+          <TextBlock Text="ÜBERSICHT" Foreground="#A9C1D6" FontSize="11" FontWeight="Bold" Margin="0,0,0,8" />
+          <TextBlock Text="Dashboard" Foreground="White" FontSize="15" Margin="8,6" />
+          <TextBlock Text="Aktuelle Ziele" Foreground="White" FontSize="15" Margin="8,6" />
+          <TextBlock Text="Nächste Schritte" Foreground="White" FontSize="15" Margin="8,6" />
+          <TextBlock Text="Offene Fragen" Foreground="White" FontSize="15" Margin="8,6" />
+
+          <TextBlock Text="MEINE STUDIEN" Foreground="#A9C1D6" FontSize="11" FontWeight="Bold" Margin="0,24,0,8" />
+          <TextBlock Text="Themen" Foreground="White" FontSize="15" Margin="8,6" />
+          <TextBlock Text="Bibelstellen" Foreground="White" FontSize="15" Margin="8,6" />
+          <TextBlock Text="Grundsätze" Foreground="White" FontSize="15" Margin="8,6" />
+          <TextBlock Text="Quellen" Foreground="White" FontSize="15" Margin="8,6" />
+          <TextBlock Text="Notizen" Foreground="White" FontSize="15" Margin="8,6" />
+
+          <TextBlock Text="SPÄTER" Foreground="#A9C1D6" FontSize="11" FontWeight="Bold" Margin="0,24,0,8" />
+          <TextBlock Text="Lehrpläne" Foreground="#D9E6F2" FontSize="15" Margin="8,6" />
+          <TextBlock Text="Glossar" Foreground="#D9E6F2" FontSize="15" Margin="8,6" />
+          <TextBlock Text="Zeitstrahl" Foreground="#D9E6F2" FontSize="15" Margin="8,6" />
+        </StackPanel>
+      </Border>
+
+      <!-- Main dashboard content. -->
+      <ScrollViewer Grid.Column="1" Padding="18" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+          <TextBlock Text="Meine geistige Entwicklung" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,4" />
+          <TextBlock Text="Erste Codebasis: geistige Ziele, biblische Grundsätze, Quellen und Notizen lokal erfassen."
+                     Foreground="#4B5563" Margin="0,0,0,18" />
+
+          <Border Background="White" BorderBrush="{StaticResource SasdCardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,16">
+            <StackPanel>
+              <TextBlock Text="Aktuelle geistige Ziele" FontSize="16" FontWeight="Bold" Margin="0,0,0,12" />
+              <ItemsControl ItemsSource="{Binding Goals}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border BorderBrush="#E5EAF0" BorderThickness="0,0,0,1" Padding="0,12">
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*" />
+                          <ColumnDefinition Width="170" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                          <TextBlock Text="{Binding Title}" FontSize="17" FontWeight="SemiBold" />
+                          <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" Foreground="#374151" Margin="0,4,0,0" />
+                          <TextBlock Text="{Binding LearningAboutJehovah}" TextWrapping="Wrap" Foreground="#0F6B74" Margin="0,6,0,0" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                          <TextBlock Text="{Binding Status}" Foreground="#4B5563" HorizontalAlignment="Right" />
+                          <TextBlock Text="{Binding Priority}" Foreground="#4B5563" HorizontalAlignment="Right" Margin="0,4,0,0" />
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+
+          <Border Background="White" BorderBrush="{StaticResource SasdCardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,16">
+            <StackPanel>
+              <TextBlock Text="Biblischer Grundsatz" FontSize="16" FontWeight="Bold" Margin="0,0,0,12" />
+              <TextBlock Text="{Binding SelectedPrinciple.Title}" FontSize="18" FontWeight="SemiBold" />
+              <TextBlock Text="{Binding SelectedPrinciple.PrincipleText}" TextWrapping="Wrap" Margin="0,8,0,0" />
+
+              <TextBlock Text="Was lerne ich über Jehova?" FontWeight="Bold" Margin="0,16,0,4" />
+              <TextBlock Text="{Binding SelectedPrinciple.WhatDoILearnAboutJehovah}" TextWrapping="Wrap" />
+
+              <TextBlock Text="Persönliche Anwendung" FontWeight="Bold" Margin="0,16,0,4" />
+              <TextBlock Text="{Binding SelectedPrinciple.PersonalApplication}" TextWrapping="Wrap" />
+
+              <TextBlock Text="Nächster Schritt" FontWeight="Bold" Margin="0,16,0,4" />
+              <TextBlock Text="{Binding SelectedPrinciple.NextStep}" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+
+          <Border Background="White" BorderBrush="{StaticResource SasdCardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
+            <StackPanel>
+              <TextBlock Text="Erste Notizen" FontSize="16" FontWeight="Bold" Margin="0,0,0,12" />
+              <ItemsControl ItemsSource="{Binding Notes}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <StackPanel Margin="0,0,0,12">
+                      <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                      <TextBlock Text="{Binding BodyMarkdown}" TextWrapping="Wrap" Foreground="#374151" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- Right context panel. -->
+      <ScrollViewer Grid.Column="2" Padding="0,18,18,18" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+          <Border Background="White" BorderBrush="{StaticResource SasdCardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,14">
+            <StackPanel>
+              <TextBlock Text="Bibelstellen" FontSize="15" FontWeight="Bold" Margin="0,0,0,10" />
+              <ItemsControl ItemsSource="{Binding SelectedPrinciple.ScriptureLinks}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <StackPanel Margin="0,0,0,12">
+                      <TextBlock Text="{Binding Scripture.DisplayReference}" FontWeight="SemiBold" />
+                      <TextBlock Text="{Binding Role}" Foreground="#0F6B74" />
+                      <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" Foreground="#374151" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+
+          <Border Background="White" BorderBrush="{StaticResource SasdCardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,14">
+            <StackPanel>
+              <TextBlock Text="Quellen" FontSize="15" FontWeight="Bold" Margin="0,0,0,10" />
+              <ItemsControl ItemsSource="{Binding Sources}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <StackPanel Margin="0,0,0,12">
+                      <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                      <TextBlock Text="{Binding Type}" Foreground="#0F6B74" />
+                      <TextBlock Text="{Binding Citation}" TextWrapping="Wrap" Foreground="#374151" />
+                      <TextBlock Text="{Binding Url}" TextWrapping="Wrap" Foreground="#2563EB" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+
+          <Border Background="White" BorderBrush="{StaticResource SasdCardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14">
+            <StackPanel>
+              <TextBlock Text="Dashboard" FontSize="15" FontWeight="Bold" Margin="0,0,0,10" />
+              <TextBlock Text="{Binding DashboardText}" TextWrapping="Wrap" Foreground="#374151" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </DockPanel>
+</Window>
