@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Windows.Input;
 using Sasd.BiblicalResearchNotebook.App.Commands;
 using Sasd.BiblicalResearchNotebook.Application.Dashboard;
+using Sasd.BiblicalResearchNotebook.Application.Logging;
 using Sasd.BiblicalResearchNotebook.Application.Search;
 using Sasd.BiblicalResearchNotebook.Application.Workspace;
 using Sasd.BiblicalResearchNotebook.Domain.Workspace;
@@ -16,17 +17,23 @@ public sealed class MainWindowViewModel : ViewModelBase
     private readonly WorkspaceService _workspaceService;
     private readonly DashboardService _dashboardService;
     private readonly SearchService _searchService;
+    private readonly IApplicationLogger _logger;
     private ResearchWorkspace _workspace = new();
     private DashboardViewModel _dashboard = DashboardViewModel.Empty();
     private string _statusMessage = "Bereit.";
     private string _searchText = string.Empty;
 
     /// <summary>Creates the main window view model.</summary>
-    public MainWindowViewModel(WorkspaceService workspaceService, DashboardService dashboardService, SearchService searchService)
+    public MainWindowViewModel(
+        WorkspaceService workspaceService,
+        DashboardService dashboardService,
+        SearchService searchService,
+        IApplicationLogger? logger = null)
     {
         _workspaceService = workspaceService;
         _dashboardService = dashboardService;
         _searchService = searchService;
+        _logger = logger ?? NullApplicationLogger.Instance;
 
         LoadCommand = new AsyncRelayCommand(LoadAsync);
         SaveCommand = new AsyncRelayCommand(SaveAsync);
@@ -73,15 +80,18 @@ public sealed class MainWindowViewModel : ViewModelBase
     /// <summary>Loads the workspace and initializes seed data if the workspace is empty.</summary>
     public async Task LoadAsync()
     {
+        _logger.LogInformation("Main window started workspace loading.");
         _workspace = await _workspaceService.LoadWorkspaceAsync();
         if (_workspace.IsEmpty())
         {
             _workspace = SeedWorkspaceFactory.Create();
             StatusMessage = "Leerer Workspace erkannt. Ermunternde Startdaten wurden vorbereitet.";
+            _logger.LogInformation("Empty workspace detected. Seed workspace prepared in memory.");
         }
         else
         {
             StatusMessage = "Workspace geladen.";
+            _logger.LogInformation("Existing workspace loaded into the main view model.");
         }
 
         RefreshDashboard();
@@ -91,6 +101,7 @@ public sealed class MainWindowViewModel : ViewModelBase
     /// <summary>Saves the current workspace.</summary>
     public async Task SaveAsync()
     {
+        _logger.LogInformation("Main window started workspace saving.");
         await _workspaceService.SaveWorkspaceAsync(_workspace);
         StatusMessage = "Workspace gespeichert.";
     }
@@ -99,6 +110,7 @@ public sealed class MainWindowViewModel : ViewModelBase
     public void RefreshDashboard()
     {
         Dashboard = DashboardViewModel.FromSnapshot(_dashboardService.CreateSnapshot(_workspace));
+        _logger.LogDebug("Dashboard refreshed.");
     }
 
     private void Search()
@@ -108,6 +120,8 @@ public sealed class MainWindowViewModel : ViewModelBase
         {
             SearchResults.Add(new SearchResultViewModel(result));
         }
+
+        _logger.LogDebug("Search results refreshed.");
     }
 
     private void ResetToSeedData()
@@ -116,5 +130,6 @@ public sealed class MainWindowViewModel : ViewModelBase
         RefreshDashboard();
         Search();
         StatusMessage = "Startdaten neu geladen. Speichern schreibt sie in die lokale workspace.json.";
+        _logger.LogInformation("Seed workspace was reset in memory.");
     }
 }

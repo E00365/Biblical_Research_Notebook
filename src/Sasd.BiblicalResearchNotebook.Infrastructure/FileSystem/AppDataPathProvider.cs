@@ -41,4 +41,28 @@ public sealed class AppDataPathProvider
     {
         return Path.Combine(GetApplicationDataDirectory(), "backup");
     }
+
+    /// <summary>Returns the configuration directory path.</summary>
+    public string GetConfigurationDirectory()
+    {
+        return Path.Combine(GetApplicationDataDirectory(), "config");
+    }
+
+    /// <summary>Returns the logging configuration file path.</summary>
+    public string GetLoggingConfigurationFilePath()
+    {
+        return Path.Combine(GetConfigurationDirectory(), "logging.json");
+    }
+
+    /// <summary>Returns the local log directory path.</summary>
+    public string GetLogDirectory()
+    {
+        return Path.Combine(GetApplicationDataDirectory(), "logs");
+    }
+
+    /// <summary>Returns the default local log file path.</summary>
+    public string GetDefaultLogFilePath()
+    {
+        return Path.Combine(GetLogDirectory(), "app.log");
+    }
 }
