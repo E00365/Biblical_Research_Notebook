@@ -1,38 +1,9 @@
-# Visual Studio / Rider / VS Code
-.vs/
-.idea/
-.vscode/
-*.user
-*.suo
-*.userosscache
-*.sln.docstates
-
-# .NET build output
 bin/
 obj/
+.vs/
+*.user
+*.suo
 TestResults/
-coverage/
-*.trx
-*.coverage
-*.coveragexml
-
-# Local application data / databases / backups
-*.db
-*.sqlite
-*.sqlite3
-*.db-shm
-*.db-wal
-*.bak
-*.backup
-*.zip.backup
-
-# Logs and temporary files
-logs/
-*.log
-tmp/
-temp/
+artifacts/
 *.tmp
-
-# OS files
-.DS_Store
-Thumbs.db
+*.log

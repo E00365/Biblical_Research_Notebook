@@ -1,23 +1,15 @@
-using Sasd.BiblicalResearchNotebook.Application.Models;
+using Sasd.BiblicalResearchNotebook.Domain.Workspace;
 
 namespace Sasd.BiblicalResearchNotebook.Application.Abstractions;
 
 /// <summary>
-/// Loads and saves the complete local workspace.
+/// Repository abstraction for loading and saving the local research workspace.
 /// </summary>
 public interface IWorkspaceRepository
 {
-    /// <summary>
-    /// Loads the workspace state.
-    /// </summary>
-    /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>The stored workspace state or an empty state if no data exists yet.</returns>
-    Task<BiblicalResearchNotebookState> LoadAsync(CancellationToken cancellationToken = default);
+    /// <summary>Loads the workspace or creates an empty one when no file exists.</summary>
+    Task<ResearchWorkspace> LoadAsync(CancellationToken cancellationToken = default);
 
-    /// <summary>
-    /// Saves the workspace state.
-    /// </summary>
-    /// <param name="state">The state to save.</param>
-    /// <param name="cancellationToken">Cancellation token.</param>
-    Task SaveAsync(BiblicalResearchNotebookState state, CancellationToken cancellationToken = default);
+    /// <summary>Saves the workspace.</summary>
+    Task SaveAsync(ResearchWorkspace workspace, CancellationToken cancellationToken = default);
 }

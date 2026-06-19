@@ -1,0 +1,113 @@
+<Window x:Class="Sasd.BiblicalResearchNotebook.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SASD Biblical Research Notebook"
+        Width="1100"
+        Height="760"
+        MinWidth="900"
+        MinHeight="600"
+        Loaded="MainWindow_OnLoaded">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="SectionHeader" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="BorderBrush" Value="#D0D7DE" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="14" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+            <Setter Property="Background" Value="#FAFBFC" />
+        </Style>
+        <DataTemplate x:Key="DashboardItemTemplate">
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="14" />
+                    <TextBlock Text="{Binding Subtitle}" Margin="0,4,0,0" Foreground="#4B5563" />
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <DockPanel Background="#F3F6F8">
+        <Border DockPanel.Dock="Top" Padding="18" Background="#123843">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Text="SASD Biblical Research Notebook" Foreground="White" FontSize="24" FontWeight="SemiBold" />
+                    <TextBlock Text="Geistige Ziele, biblische Grundsätze, Anwendung, Reflexion und Studienprojekte" Foreground="#D5E7EA" Margin="0,4,0,0" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Laden" Command="{Binding LoadCommand}" Margin="8,0,0,0" Padding="14,6" />
+                    <Button Content="Speichern" Command="{Binding SaveCommand}" Margin="8,0,0,0" Padding="14,6" />
+                    <Button Content="Startdaten" Command="{Binding ResetSeedCommand}" Margin="8,0,0,0" Padding="14,6" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <StatusBar DockPanel.Dock="Bottom">
+            <TextBlock Text="{Binding StatusMessage}" />
+        </StatusBar>
+
+        <Grid Margin="18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.ColumnSpan="3" Style="{StaticResource Card}" Background="White">
+                <StackPanel>
+                    <TextBlock Text="Dieses Ziel wolltest du erneut betrachten. Welcher kleine nächste Schritt wäre realistisch?" FontSize="16" FontWeight="SemiBold" Foreground="#123843" />
+                    <TextBlock Text="Die App ist bewusst ermunternd aufgebaut: Ziele, Reflexion und nächste Schritte statt Schuld- oder Leistungsdruck." Margin="0,6,0,0" Foreground="#4B5563" />
+                    <DockPanel Margin="0,12,0,0">
+                        <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" MinWidth="300" Margin="0,0,8,0" ToolTip="Suche nach Ziel, Grundsatz, Thema, Quelle oder Reflexion" />
+                        <Button Content="Suchen" Command="{Binding SearchCommand}" Padding="14,5" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <ScrollViewer Grid.Row="1" Grid.Column="0" Margin="0,10,10,0" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Geistige Ziele" Style="{StaticResource SectionHeader}" />
+                    <ItemsControl ItemsSource="{Binding Dashboard.ActiveGoals}" ItemTemplate="{StaticResource DashboardItemTemplate}" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <ScrollViewer Grid.Row="1" Grid.Column="1" Margin="0,10,10,0" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Nächste Anwendungen" Style="{StaticResource SectionHeader}" />
+                    <ItemsControl ItemsSource="{Binding Dashboard.NextApplications}" ItemTemplate="{StaticResource DashboardItemTemplate}" />
+                    <TextBlock Text="Offene Reflexionen" Style="{StaticResource SectionHeader}" Margin="0,18,0,8" />
+                    <ItemsControl ItemsSource="{Binding Dashboard.OpenReflections}" ItemTemplate="{StaticResource DashboardItemTemplate}" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <ScrollViewer Grid.Row="1" Grid.Column="2" Margin="0,10,0,0" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Suche" Style="{StaticResource SectionHeader}" />
+                    <ItemsControl ItemsSource="{Binding SearchResults}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Card}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding Type}" Foreground="#4B5563" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</Window>

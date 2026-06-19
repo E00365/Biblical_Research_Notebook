@@ -1,8 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
-    <RootNamespace>Sasd.BiblicalResearchNotebook.Application</RootNamespace>
-    <AssemblyName>Sasd.BiblicalResearchNotebook.Application</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\Sasd.BiblicalResearchNotebook.Domain\Sasd.BiblicalResearchNotebook.Domain.csproj" />

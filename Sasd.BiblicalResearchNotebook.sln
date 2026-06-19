@@ -2,15 +2,15 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sasd.BiblicalResearchNotebook.Domain", "src/Sasd.BiblicalResearchNotebook.Domain/Sasd.BiblicalResearchNotebook.Domain.csproj", "{11111111-1111-1111-1111-111111111111}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sasd.BiblicalResearchNotebook.Domain", "src\Sasd.BiblicalResearchNotebook.Domain\Sasd.BiblicalResearchNotebook.Domain.csproj", "{1B62E28C-27C6-4D5D-9E81-8D07D4E6B401}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sasd.BiblicalResearchNotebook.Application", "src/Sasd.BiblicalResearchNotebook.Application/Sasd.BiblicalResearchNotebook.Application.csproj", "{22222222-2222-2222-2222-222222222222}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sasd.BiblicalResearchNotebook.Application", "src\Sasd.BiblicalResearchNotebook.Application\Sasd.BiblicalResearchNotebook.Application.csproj", "{0E8C1BB6-05D8-4C2A-9B41-B4F2B5FC2705}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sasd.BiblicalResearchNotebook.Infrastructure", "src/Sasd.BiblicalResearchNotebook.Infrastructure/Sasd.BiblicalResearchNotebook.Infrastructure.csproj", "{33333333-3333-3333-3333-333333333333}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sasd.BiblicalResearchNotebook.Infrastructure", "src\Sasd.BiblicalResearchNotebook.Infrastructure\Sasd.BiblicalResearchNotebook.Infrastructure.csproj", "{A49D06E7-F28C-4CF0-95E2-F74493C246D9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sasd.BiblicalResearchNotebook.App", "src/Sasd.BiblicalResearchNotebook.App/Sasd.BiblicalResearchNotebook.App.csproj", "{44444444-4444-4444-4444-444444444444}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sasd.BiblicalResearchNotebook.App", "src\Sasd.BiblicalResearchNotebook.App\Sasd.BiblicalResearchNotebook.App.csproj", "{7C74BFAE-8F60-443E-B5DE-38704936DF23}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sasd.BiblicalResearchNotebook.Tests", "tests/Sasd.BiblicalResearchNotebook.Tests/Sasd.BiblicalResearchNotebook.Tests.csproj", "{55555555-5555-5555-5555-555555555555}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sasd.BiblicalResearchNotebook.Tests", "tests\Sasd.BiblicalResearchNotebook.Tests\Sasd.BiblicalResearchNotebook.Tests.csproj", "{C28C2AF5-56B4-418B-A80E-2F36C7D39895}"
 EndProject
 Global
     GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -18,26 +18,26 @@ Global
         Release|Any CPU = Release|Any CPU
     EndGlobalSection
     GlobalSection(ProjectConfigurationPlatforms) = postSolution
-        {11111111-1111-1111-1111-111111111111}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-        {11111111-1111-1111-1111-111111111111}.Debug|Any CPU.Build.0 = Debug|Any CPU
-        {11111111-1111-1111-1111-111111111111}.Release|Any CPU.ActiveCfg = Release|Any CPU
-        {11111111-1111-1111-1111-111111111111}.Release|Any CPU.Build.0 = Release|Any CPU
-        {22222222-2222-2222-2222-222222222222}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-        {22222222-2222-2222-2222-222222222222}.Debug|Any CPU.Build.0 = Debug|Any CPU
-        {22222222-2222-2222-2222-222222222222}.Release|Any CPU.ActiveCfg = Release|Any CPU
-        {22222222-2222-2222-2222-222222222222}.Release|Any CPU.Build.0 = Release|Any CPU
-        {33333333-3333-3333-3333-333333333333}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-        {33333333-3333-3333-3333-333333333333}.Debug|Any CPU.Build.0 = Debug|Any CPU
-        {33333333-3333-3333-3333-333333333333}.Release|Any CPU.ActiveCfg = Release|Any CPU
-        {33333333-3333-3333-3333-333333333333}.Release|Any CPU.Build.0 = Release|Any CPU
-        {44444444-4444-4444-4444-444444444444}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-        {44444444-4444-4444-4444-444444444444}.Debug|Any CPU.Build.0 = Debug|Any CPU
-        {44444444-4444-4444-4444-444444444444}.Release|Any CPU.ActiveCfg = Release|Any CPU
-        {44444444-4444-4444-4444-444444444444}.Release|Any CPU.Build.0 = Release|Any CPU
-        {55555555-5555-5555-5555-555555555555}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-        {55555555-5555-5555-5555-555555555555}.Debug|Any CPU.Build.0 = Debug|Any CPU
-        {55555555-5555-5555-5555-555555555555}.Release|Any CPU.ActiveCfg = Release|Any CPU
-        {55555555-5555-5555-5555-555555555555}.Release|Any CPU.Build.0 = Release|Any CPU
+        {1B62E28C-27C6-4D5D-9E81-8D07D4E6B401}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {1B62E28C-27C6-4D5D-9E81-8D07D4E6B401}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {1B62E28C-27C6-4D5D-9E81-8D07D4E6B401}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {1B62E28C-27C6-4D5D-9E81-8D07D4E6B401}.Release|Any CPU.Build.0 = Release|Any CPU
+        {0E8C1BB6-05D8-4C2A-9B41-B4F2B5FC2705}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {0E8C1BB6-05D8-4C2A-9B41-B4F2B5FC2705}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {0E8C1BB6-05D8-4C2A-9B41-B4F2B5FC2705}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {0E8C1BB6-05D8-4C2A-9B41-B4F2B5FC2705}.Release|Any CPU.Build.0 = Release|Any CPU
+        {A49D06E7-F28C-4CF0-95E2-F74493C246D9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {A49D06E7-F28C-4CF0-95E2-F74493C246D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {A49D06E7-F28C-4CF0-95E2-F74493C246D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {A49D06E7-F28C-4CF0-95E2-F74493C246D9}.Release|Any CPU.Build.0 = Release|Any CPU
+        {7C74BFAE-8F60-443E-B5DE-38704936DF23}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {7C74BFAE-8F60-443E-B5DE-38704936DF23}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {7C74BFAE-8F60-443E-B5DE-38704936DF23}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {7C74BFAE-8F60-443E-B5DE-38704936DF23}.Release|Any CPU.Build.0 = Release|Any CPU
+        {C28C2AF5-56B4-418B-A80E-2F36C7D39895}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {C28C2AF5-56B4-418B-A80E-2F36C7D39895}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {C28C2AF5-56B4-418B-A80E-2F36C7D39895}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {C28C2AF5-56B4-418B-A80E-2F36C7D39895}.Release|Any CPU.Build.0 = Release|Any CPU
     EndGlobalSection
     GlobalSection(SolutionProperties) = preSolution
         HideSolutionNode = FALSE

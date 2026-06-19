@@ -1,167 +1,120 @@
 using System.Collections.ObjectModel;
-using Sasd.BiblicalResearchNotebook.Application.Models;
-using Sasd.BiblicalResearchNotebook.Application.Services;
-using Sasd.BiblicalResearchNotebook.Domain.Entities;
-using Sasd.BiblicalResearchNotebook.Domain.Enums;
+using System.Windows.Input;
+using Sasd.BiblicalResearchNotebook.App.Commands;
+using Sasd.BiblicalResearchNotebook.Application.Dashboard;
+using Sasd.BiblicalResearchNotebook.Application.Search;
+using Sasd.BiblicalResearchNotebook.Application.Workspace;
+using Sasd.BiblicalResearchNotebook.Domain.Workspace;
 
 namespace Sasd.BiblicalResearchNotebook.App.ViewModels;
 
 /// <summary>
-/// View model for the main application window.
+/// Main window view model for the first WPF shell.
 /// </summary>
-public sealed class MainWindowViewModel : ObservableObject
+public sealed class MainWindowViewModel : ViewModelBase
 {
-    private readonly WorkspaceService workspaceService;
-    private readonly DashboardService dashboardService;
-    private BiblicalResearchNotebookState state = new();
-    private BiblicalPrinciple selectedPrinciple = new();
-    private string statusMessage = "Bereit";
-    private string searchText = string.Empty;
-    private string dashboardText = string.Empty;
+    private readonly WorkspaceService _workspaceService;
+    private readonly DashboardService _dashboardService;
+    private readonly SearchService _searchService;
+    private ResearchWorkspace _workspace = new();
+    private DashboardViewModel _dashboard = DashboardViewModel.Empty();
+    private string _statusMessage = "Bereit.";
+    private string _searchText = string.Empty;
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="MainWindowViewModel"/> class.
-    /// </summary>
-    /// <param name="workspaceService">Workspace service.</param>
-    /// <param name="dashboardService">Dashboard service.</param>
-    public MainWindowViewModel(WorkspaceService workspaceService, DashboardService dashboardService)
+    /// <summary>Creates the main window view model.</summary>
+    public MainWindowViewModel(WorkspaceService workspaceService, DashboardService dashboardService, SearchService searchService)
     {
-        this.workspaceService = workspaceService;
-        this.dashboardService = dashboardService;
+        _workspaceService = workspaceService;
+        _dashboardService = dashboardService;
+        _searchService = searchService;
 
-        AddGoalCommand = new RelayCommand(AddGoalAsync);
-        SaveCommand = new RelayCommand(SaveAsync);
-        ReloadCommand = new RelayCommand(LoadAsync);
+        LoadCommand = new AsyncRelayCommand(LoadAsync);
+        SaveCommand = new AsyncRelayCommand(SaveAsync);
+        SearchCommand = new RelayCommand(_ => Search());
+        ResetSeedCommand = new RelayCommand(_ => ResetToSeedData());
     }
 
-    /// <summary>
-    /// Gets the spiritual goals shown on the dashboard.
-    /// </summary>
-    public ObservableCollection<SpiritualGoal> Goals { get; } = new();
-
-    /// <summary>
-    /// Gets the biblical principles in the first workspace.
-    /// </summary>
-    public ObservableCollection<BiblicalPrinciple> Principles { get; } = new();
-
-    /// <summary>
-    /// Gets the source references.
-    /// </summary>
-    public ObservableCollection<SourceReference> Sources { get; } = new();
-
-    /// <summary>
-    /// Gets the study notes.
-    /// </summary>
-    public ObservableCollection<StudyNote> Notes { get; } = new();
-
-    /// <summary>
-    /// Gets or sets the selected principle shown in the detail panel.
-    /// </summary>
-    public BiblicalPrinciple SelectedPrinciple
+    /// <summary>Gets the dashboard view model.</summary>
+    public DashboardViewModel Dashboard
     {
-        get => selectedPrinciple;
-        set => SetProperty(ref selectedPrinciple, value);
+        get => _dashboard;
+        private set => SetProperty(ref _dashboard, value);
     }
 
-    /// <summary>
-    /// Gets or sets the search text. Filtering will be implemented in a later commit.
-    /// </summary>
-    public string SearchText
-    {
-        get => searchText;
-        set => SetProperty(ref searchText, value);
-    }
-
-    /// <summary>
-    /// Gets or sets a short status message.
-    /// </summary>
+    /// <summary>Gets or sets the status message.</summary>
     public string StatusMessage
     {
-        get => statusMessage;
-        set => SetProperty(ref statusMessage, value);
+        get => _statusMessage;
+        private set => SetProperty(ref _statusMessage, value);
     }
 
-    /// <summary>
-    /// Gets or sets compact dashboard metrics.
-    /// </summary>
-    public string DashboardText
+    /// <summary>Gets or sets the search text.</summary>
+    public string SearchText
     {
-        get => dashboardText;
-        set => SetProperty(ref dashboardText, value);
+        get => _searchText;
+        set => SetProperty(ref _searchText, value);
     }
 
-    /// <summary>
-    /// Gets the command that adds a new example goal.
-    /// </summary>
-    public RelayCommand AddGoalCommand { get; }
+    /// <summary>Gets search results.</summary>
+    public ObservableCollection<SearchResultViewModel> SearchResults { get; } = new();
 
-    /// <summary>
-    /// Gets the save command.
-    /// </summary>
-    public RelayCommand SaveCommand { get; }
+    /// <summary>Gets the load command.</summary>
+    public ICommand LoadCommand { get; }
 
-    /// <summary>
-    /// Gets the reload command.
-    /// </summary>
-    public RelayCommand ReloadCommand { get; }
+    /// <summary>Gets the save command.</summary>
+    public ICommand SaveCommand { get; }
 
-    /// <summary>
-    /// Loads the local workspace into the view model.
-    /// </summary>
+    /// <summary>Gets the search command.</summary>
+    public ICommand SearchCommand { get; }
+
+    /// <summary>Gets the command to reset demo seed data.</summary>
+    public ICommand ResetSeedCommand { get; }
+
+    /// <summary>Loads the workspace and initializes seed data if the workspace is empty.</summary>
     public async Task LoadAsync()
     {
-        state = await workspaceService.LoadOrCreateInitialAsync().ConfigureAwait(true);
-        RefreshCollections();
-        StatusMessage = "Arbeitsbereich geladen";
+        _workspace = await _workspaceService.LoadWorkspaceAsync();
+        if (_workspace.IsEmpty())
+        {
+            _workspace = SeedWorkspaceFactory.Create();
+            StatusMessage = "Leerer Workspace erkannt. Ermunternde Startdaten wurden vorbereitet.";
+        }
+        else
+        {
+            StatusMessage = "Workspace geladen.";
+        }
+
+        RefreshDashboard();
+        Search();
     }
 
-    private async Task AddGoalAsync()
+    /// <summary>Saves the current workspace.</summary>
+    public async Task SaveAsync()
     {
-        var newGoal = SpiritualGoal.Create(
-            "Neues geistiges Ziel",
-            "Bitte beschreibe hier, welchen biblischen Grundsatz du besser erkennen und beherzigen möchtest.");
-        newGoal.Priority = PriorityLevel.Medium;
-        newGoal.SetNextStep("Nächsten kleinen Schritt formulieren.");
-
-        state.SpiritualGoals.Add(newGoal);
-        RefreshCollections();
-        await SaveAsync().ConfigureAwait(true);
+        await _workspaceService.SaveWorkspaceAsync(_workspace);
+        StatusMessage = "Workspace gespeichert.";
     }
 
-    private async Task SaveAsync()
+    /// <summary>Refreshes the dashboard.</summary>
+    public void RefreshDashboard()
     {
-        await workspaceService.SaveAsync(state).ConfigureAwait(true);
-        StatusMessage = $"Gespeichert: {DateTime.Now:HH:mm:ss}";
+        Dashboard = DashboardViewModel.FromSnapshot(_dashboardService.CreateSnapshot(_workspace));
     }
 
-    private void RefreshCollections()
+    private void Search()
     {
-        Goals.Clear();
-        foreach (var goal in state.SpiritualGoals)
+        SearchResults.Clear();
+        foreach (var result in _searchService.Search(_workspace, SearchText).Take(50))
         {
-            Goals.Add(goal);
+            SearchResults.Add(new SearchResultViewModel(result));
         }
+    }
 
-        Principles.Clear();
-        foreach (var principle in state.BiblicalPrinciples)
-        {
-            Principles.Add(principle);
-        }
-
-        Sources.Clear();
-        foreach (var source in state.Sources)
-        {
-            Sources.Add(source);
-        }
-
-        Notes.Clear();
-        foreach (var note in state.Notes)
-        {
-            Notes.Add(note);
-        }
-
-        SelectedPrinciple = Principles.FirstOrDefault() ?? new BiblicalPrinciple();
-        var dashboard = dashboardService.CreateSnapshot(state);
-        DashboardText = $"Aktive Ziele: {dashboard.ActiveGoalCount}\nGrundsätze: {dashboard.PrincipleCount}\nQuellen: {dashboard.SourceCount}\nNotizen: {dashboard.NoteCount}";
+    private void ResetToSeedData()
+    {
+        _workspace = SeedWorkspaceFactory.Create();
+        RefreshDashboard();
+        Search();
+        StatusMessage = "Startdaten neu geladen. Speichern schreibt sie in die lokale workspace.json.";
     }
 }

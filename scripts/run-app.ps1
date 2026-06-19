@@ -1,9 +1,10 @@
-<#
-.SYNOPSIS
-Starts the WPF application.
-#>
+$ErrorActionPreference = "Stop"
+$root = Split-Path -Parent $PSScriptRoot
+Set-Location $root
 
-Set-StrictMode -Version Latest
-$ErrorActionPreference = 'Stop'
+$exe = Join-Path $root "src\Sasd.BiblicalResearchNotebook.App\bin\Debug\net9.0-windows\Sasd.BiblicalResearchNotebook.App.exe"
+if (-not (Test-Path $exe)) {
+    dotnet build .\Sasd.BiblicalResearchNotebook.sln --configuration Debug
+}
 
-dotnet run --project .\src\Sasd.BiblicalResearchNotebook.App\Sasd.BiblicalResearchNotebook.App.csproj
+& $exe
